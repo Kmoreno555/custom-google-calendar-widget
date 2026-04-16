@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upcoming Events Widget</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!--
+    This wrapper keeps the widget easy to drop into Squarespace.
+    You can paste the HTML into an embed block or host these files together.
+  -->
+    <section
+      class="calendar-widget"
+      aria-label="Calendar"
+      data-calendar-name="Community Calendar"
+      data-calendar-id="REPLACE_WITH_CALENDAR_ID"
+      data-api-key="REPLACE_WITH_API_KEY"
+    >
+
+    <!--
+      JavaScript will replace this loading message with event cards.
+    -->
+    <div class="calendar-status" data-calendar-part="status" aria-live="polite">
+      Loading upcoming events...
+    </div>
+
+    <div class="calendar-monthly" data-calendar-part="monthly" hidden>
+      <div class="calendar-monthly__toolbar">
+        <div class="calendar-monthly__toolbar-top">
+          <button class="calendar-monthly__nav calendar-monthly__nav--today" data-calendar-part="today" type="button" aria-label="Go to current month">
+            Today
+          </button>
+        </div>
+        <div class="calendar-monthly__toolbar-main">
+          <button class="calendar-monthly__nav calendar-monthly__nav--arrow" data-calendar-part="prev" type="button" aria-label="Previous month">
+            <span class="calendar-monthly__nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" focusable="false" aria-hidden="true">
+                <path d="M9.5 3.5 5 8l4.5 4.5" />
+              </svg>
+            </span>
+          </button>
+          <h3 class="calendar-monthly__title" data-calendar-part="month-label">Month Year</h3>
+          <button class="calendar-monthly__nav calendar-monthly__nav--arrow" data-calendar-part="next" type="button" aria-label="Next month">
+            <span class="calendar-monthly__nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" focusable="false" aria-hidden="true">
+                <path d="M6.5 3.5 11 8l-4.5 4.5" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="calendar-monthly__weekdays" aria-hidden="true">
+        <div class="calendar-monthly__weekday">Sun</div>
+        <div class="calendar-monthly__weekday">Mon</div>
+        <div class="calendar-monthly__weekday">Tue</div>
+        <div class="calendar-monthly__weekday">Wed</div>
+        <div class="calendar-monthly__weekday">Thu</div>
+        <div class="calendar-monthly__weekday">Fri</div>
+        <div class="calendar-monthly__weekday">Sat</div>
+      </div>
+
+      <div class="calendar-monthly__grid" data-calendar-part="grid"></div>
+
+      <div class="calendar-monthly__legend" aria-label="Calendar guide">
+        <div class="calendar-monthly__legend-items">
+          <span class="calendar-monthly__legend-item">
+            <span class="calendar-monthly__legend-swatch calendar-monthly__legend-swatch--today" aria-hidden="true"></span>
+            Today
+          </span>
+          <span class="calendar-monthly__legend-item">
+            <span class="calendar-monthly__legend-swatch calendar-monthly__legend-swatch--event" aria-hidden="true"></span>
+            Event day
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="calendar-day-preview" data-calendar-part="preview" hidden>
+      <div class="calendar-day-preview__header">
+        <p class="calendar-day-preview__date" data-calendar-part="preview-date">Selected date</p>
+      </div>
+      <div class="calendar-day-preview__list" data-calendar-part="preview-list"></div>
+    </div>
+
+    <div class="calendar-modal" data-calendar-part="modal" hidden>
+      <div class="calendar-modal__backdrop"></div>
+      <div class="calendar-modal__dialog" role="dialog" aria-modal="true" tabindex="-1">
+        <div class="calendar-modal__header">
+          <div>
+            <p class="calendar-modal__eyebrow" data-calendar-part="modal-date">Selected date</p>
+            <h3 class="calendar-modal__title" data-calendar-part="modal-title">Events</h3>
+          </div>
+          <button class="calendar-modal__close" data-calendar-part="modal-close" type="button" aria-label="Close event details">
+            Close
+          </button>
+        </div>
+
+        <div class="calendar-modal__content" data-calendar-part="modal-content"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="assets/js/script.js" defer></script>
+</body>
+</html>
